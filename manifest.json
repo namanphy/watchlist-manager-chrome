@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Watchlist Manager",
+  "version": "1.0.0",
+  "description": "Manage your movie, TV show, and podcast watchlist. Add from Google search, get mood-based recommendations, and find where to watch.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Watchlist Manager"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.google.com/search*"],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://www.omdbapi.com/*",
+    "*://api.themoviedb.org/*",
+    "*://www.google.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["*://www.google.com/*"]
+    }
+  ]
+}

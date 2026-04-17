@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watchlist Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <!-- ── Header ── -->
+    <header class="header">
+        <div class="header-logo">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">Watchlist</span>
+        </div>
+        <button class="add-manual-btn" id="addManualBtn" title="Add manually">＋</button>
+    </header>
+
+    <!-- ── Tabs ── -->
+    <nav class="tabs" role="tablist">
+        <button class="tab active" id="tab-mylist" data-tab="mylist" role="tab" aria-selected="true">My List</button>
+        <button class="tab" id="tab-discover" data-tab="discover" role="tab" aria-selected="false">Discover</button>
+        <button class="tab" id="tab-settings" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+    </nav>
+
+    <!-- ════════════════════════════════════════
+       Tab: MY LIST
+  ════════════════════════════════════════ -->
+    <section class="tab-content active" id="panel-mylist" role="tabpanel">
+        <!-- Search bar -->
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search your list…"
+                aria-label="Search watchlist" />
+        </div>
+
+        <!-- Filters row -->
+        <div class="filters-row">
+            <!-- Status filter -->
+            <div class="status-pills" id="statusPills">
+                <button class="pill active" data-status="all">All</button>
+                <button class="pill" data-status="want_to_watch">📌 To Watch</button>
+                <button class="pill" data-status="watching">▶️ Watching</button>
+                <button class="pill" data-status="watched">✅ Watched</button>
+            </div>
+        </div>
+
+        <!-- Type filter -->
+        <div class="type-row" id="typeRow">
+            <button class="type-chip active" data-type="all">All</button>
+            <button class="type-chip" data-type="movie">🎬 Movies</button>
+            <button class="type-chip" data-type="tv">📺 TV Shows</button>
+            <button class="type-chip" data-type="podcast">🎧 Podcasts</button>
+        </div>
+
+        <!-- Genre chips (dynamically populated) -->
+        <div class="genre-chips-scroll" id="genreChips" style="display:none"></div>
+
+        <!-- Cards grid -->
+        <div class="cards-container" id="cardsContainer">
+            <div class="empty-state" id="emptyState">
+                <span class="empty-icon">🍿</span>
+                <p class="empty-title">Your list is empty</p>
+                <p class="empty-sub">Search a movie on Google and hit<br><b>"Add to Watchlist"</b></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+       Tab: DISCOVER (Mood Recommendations)
+  ════════════════════════════════════════ -->
+    <section class="tab-content" id="panel-discover" role="tabpanel">
+        <div class="discover-header">
+            <h2 class="discover-title">What's your mood?</h2>
+            <p class="discover-sub">Pick a vibe or describe what you want to watch</p>
+        </div>
+
+        <!-- Natural Language Search -->
+        <div class="discover-search-wrapper">
+            <input type="text" id="discoverSearch" class="discover-search-input"
+                placeholder="e.g. space travel movie with a sad ending…" />
+        </div>
+
+        <div class="mood-grid" id="moodGrid">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Language & Country filters -->
+        <div class="discover-filters-container">
+            <div class="filter-group">
+                <label class="filter-label">🌐 Language</label>
+                <select id="discoverLang" class="discover-select">
+                    <option value="">Any Language</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="ko">Korean</option>
+                    <option value="ja">Japanese</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="zh">Chinese</option>
+                    <option value="ta">Tamil</option>
+                    <option value="te">Telugu</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">🗺️ Region</label>
+                <select id="discoverRegion" class="discover-select">
+                    <option value="">Any Region</option>
+                    <option value="US">🇺🇸 USA</option>
+                    <option value="IN">🇮🇳 India</option>
+                    <option value="GB">🇬🇧 UK</option>
+                    <option value="CA">🇨🇦 Canada</option>
+                    <option value="AU">🇦🇺 Australia</option>
+                    <option value="KR">🇰🇷 Korea</option>
+                    <option value="JP">🇯🇵 Japan</option>
+                    <option value="FR">🇫🇷 France</option>
+                    <option value="DE">🇩🇪 Germany</option>
+                    <option value="MX">🇲🇽 Mexico</option>
+                    <option value="BR">🇧🇷 Brazil</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="recommend-btn" id="recommendBtn" disabled>
+            <span class="recommend-btn-icon">✨</span>
+            <span>Recommend Me Something</span>
+        </button>
+
+        <!-- Result card -->
+        <div class="recommend-result hidden" id="recommendResult">
+            <div class="result-card" id="resultCard">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════
+       Tab: SETTINGS
+  ════════════════════════════════════════ -->
+    <section class="tab-content" id="panel-settings" role="tabpanel">
+        <div class="settings-section">
+            <h2 class="settings-title">API Keys</h2>
+            <p class="settings-desc">Free API keys are required to fetch ratings, posters, and streaming info.</p>
+
+            <div class="form-group">
+                <label class="form-label" for="omdbKey">
+                    OMDB API Key
+                    <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" class="settings-link">Get free key
+                        →</a>
+                </label>
+                <input type="password" id="omdbKey" class="form-input" placeholder="e.g. a1b2c3d4" autocomplete="off" />
+                <p class="form-hint">Used for Rotten Tomatoes scores, IMDb ratings & plot summaries</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="tmdbKey">
+                    TMDB API Key
+                    <a href="https://developer.themoviedb.org/docs/getting-started" target="_blank"
+                        class="settings-link">Get free key →</a>
+                </label>
+                <input type="password" id="tmdbKey" class="form-input" placeholder="e.g. eyJhbGciOi…"
+                    autocomplete="off" />
+                <p class="form-hint">Used for posters, genres & streaming platform data</p>
+            </div>
+
+            <button class="save-btn" id="saveKeysBtn">Save Keys</button>
+            <div class="save-status" id="saveStatus"></div>
+        </div>
+
+        <div class="settings-section danger-zone">
+            <h3 class="settings-title small">Data</h3>
+            <button class="danger-btn" id="clearDataBtn">🗑️ Clear All Watchlist Data</button>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+       Manual Add Modal
+  ════════════════════════════════════════ -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add to Watchlist</h3>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="manualTitle">Title</label>
+                    <input type="text" id="manualTitle" class="form-input" placeholder="e.g. Oppenheimer" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="manualType">Type</label>
+                    <select id="manualType" class="form-input">
+                        <option value="movie">🎬 Movie</option>
+                        <option value="tv">📺 TV Show</option>
+                        <option value="podcast">🎧 Podcast</option>
+                    </select>
+                </div>
+                <!-- Podcast-only fields -->
+                <div id="podcastFields" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label" for="podcastLink">Podcast Link (optional)</label>
+                        <input type="url" id="podcastLink" class="form-input" placeholder="https://…" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="podcastNote">Note</label>
+                        <textarea id="podcastNote" class="form-input" rows="2"
+                            placeholder="e.g. Episode about AI…"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-cancel" id="modalCancel">Cancel</button>
+                <button class="modal-add" id="modalAdd">
+                    <span id="modalAddLabel">Add</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+</body>
+
+</html>

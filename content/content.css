@@ -1,0 +1,205 @@
+/* ── Floating Watchlist Pill ──────────────────────────────────────────────── */
+#wl-floating-pill {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 2147483647;
+  width: 240px;
+  background: rgba(15, 15, 25, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 58, 237, 0.55);
+  border-radius: 16px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(124, 58, 237, 0.15),
+    0 0 20px rgba(124, 58, 237, 0.15);
+  animation: wl-pill-enter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Google Sans', Roboto, sans-serif;
+}
+
+#wl-floating-pill.wl-pill-exit {
+  animation: wl-pill-exit 0.25s ease forwards;
+}
+
+@keyframes wl-pill-enter {
+  from {
+    transform: translateX(120px) scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes wl-pill-exit {
+  from {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(120px) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* ── Top row: icon + title + close ──────────────────────────────────── */
+.wl-pill-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wl-pill-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.wl-pill-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wl-pill-type {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.wl-pill-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f0f0f5;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-pill-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: rgba(136, 136, 170, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 3px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.wl-pill-close:hover {
+  color: #f0f0f5;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Add button ──────────────────────────────────────────────────────── */
+.wl-pill-btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Google Sans', Roboto, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.4);
+}
+
+.wl-pill-btn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.55);
+}
+
+.wl-pill-btn:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.wl-pill-btn.wl-btn-done {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+}
+
+.wl-pill-btn.wl-btn-already {
+  background: linear-gradient(135deg, #374151, #4b5563);
+  box-shadow: none;
+}
+
+/* ── Toast Notification ──────────────────────────────────────────────── */
+.wl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483648;
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-family: 'Google Sans', Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  animation: wl-toast-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  max-width: 320px;
+  pointer-events: none;
+}
+
+.wl-toast.success {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.wl-toast.error {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.wl-toast.info {
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+}
+
+.wl-toast.fade-out {
+  animation: wl-toast-out 0.3s ease forwards;
+}
+
+@keyframes wl-toast-in {
+  from {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wl-toast-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+}
